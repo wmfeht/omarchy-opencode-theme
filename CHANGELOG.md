@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-01
+
+### Changed
+
+- Targets OpenCode Desktop 2.4.3. The copied theme resolver matches `@opencode/ui@2.4.3`.
+- Text, accent ramps and surface steps follow that resolver's WCAG 2.2 contrast and elevation ladder, including the
+  `v2-grey-50` step. The window and the deep surface stay pinned to the Omarchy background. Strata's 1px lines still
+  replace the drop-shadow elevation tokens.
+
+### Fixed
+
+- Light-theme code blocks and diffs no longer sit on the resolver's hardcoded `#fcfcfc` stronger background. The v2
+  code and diff bridge aligns those surfaces with the theme; the Omarchy background pins are applied after it.
+
 ## [0.1.2] - 2026-11-10
 
 ### Changed
@@ -50,7 +64,8 @@ First release. Targets OpenCode Desktop 2.2.4 on Linux.
     shadows.
 - Logs `omarchy theme loaded`, `omarchy theme unreadable` and `cannot watch omarchy theme` to the OpenCode log.
 
-[Unreleased]: https://github.com/wmfeht/omarchy-opencode-theme/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/wmfeht/omarchy-opencode-theme/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/wmfeht/omarchy-opencode-theme/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/wmfeht/omarchy-opencode-theme/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/wmfeht/omarchy-opencode-theme/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/wmfeht/omarchy-opencode-theme/releases/tag/v0.1.0
