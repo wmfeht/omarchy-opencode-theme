@@ -24,7 +24,7 @@ export function toVariant(colors: Record<string, string>): ThemeVariant {
   const background = pick("background")
 
   const overrides: Record<string, ColorValue> = {
-    // The resolver darkens the neutral seed for its base; pin it to Omarchy's own background. Surfaces blend against it.
+    // Pin the window to Omarchy's own background. The resolver's neutral ramp anchors near that seed and caps its chroma.
     "background-base": background,
     "syntax-comment": pick("muted", "dark_foreground"),
     "syntax-keyword": pick("magenta"),
@@ -49,7 +49,8 @@ export function toVariant(colors: Record<string, string>): ThemeVariant {
       diffDelete: pick("red"),
     },
     overrides,
-    // The v2 tokens take their own overrides. Omarchy's dark_background is one step deeper in both modes, as bg-deep is.
+    // Applied after resolve (see colors.ts), so the code and diff bridge still runs. Omarchy's dark_background is one
+    // step deeper in both modes, as bg-deep is.
     v2Overrides: {
       "v2-background-bg-base": background,
       "v2-background-bg-deep": pick("dark_background", "background"),
