@@ -61,6 +61,10 @@ The choice is remembered for each Omarchy theme, so `omarchy theme set` brings b
 section shows only while an Omarchy theme is readable. Plugins cannot add rows to the Appearance page, so it sits on
 General.
 
+OpenCode 2.4.4 can pop Settings into its own window. The variant choice is sent to the other windows, so the open
+threads follow it. The colors already follow: main publishes the Omarchy theme to every window, and that window is one
+of them.
+
 ## Turning it off
 
 Use the plugin's switch in **Settings > Extensions > Plugins**, or remove it from the config. Turning it off restores
@@ -95,7 +99,8 @@ Other OpenCode versions may break it, or leave some colors unthemed.
   theme to every window through the `omarchy-opencode-theme.theme` Ipc.
 - `src/variant.ts` ports Strata's Omarchy variants (`strata/src/ui/theme/omarchy.rs`): Strata's token mapping, and
   `colors.toml` as the chosen variant draws it. `src/settings.tsx` adds the variant choice to Settings > General; the
-  choice per theme is a declared global store (`src/declarations.ts`).
+  choice per theme is a declared global store (`src/declarations.ts`). A choice made in a popped-out Settings window is
+  posted on `omarchy-opencode-theme.variants`, and every other window writes that theme's variant into the same store.
 - `src/palette.ts` maps Omarchy's colors, as the variant draws them, onto OpenCode's 10-color desktop palette, plus syntax and background
   overrides.
 - `src/resolver/` is OpenCode's own theme resolver, copied unchanged from `@opencode/ui@2.2.6` (MIT; the GUI build

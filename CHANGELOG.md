@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The Omarchy variant chosen in OpenCode 2.4.4's popped-out Settings window restyles the other windows as well. The
+  variant store does not sync on its own, so each choice is shared over a `BroadcastChannel`.
+
 ## [0.1.2] - 2026-11-10
 
 ### Changed
